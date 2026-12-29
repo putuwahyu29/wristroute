@@ -1,0 +1,12 @@
+{
+  // FA model module (lite wearable is FA, not Stage).
+  // VERIFY on first DevEco open against the installed lite SDK.
+  "apiType": "fa",
+  "buildOption": {},
+  "targets": [
+    {
+      "name": "default",
+      "runtimeOS": "HarmonyOS"
+    }
+  ]
+}

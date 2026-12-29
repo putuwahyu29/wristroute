@@ -1,0 +1,36 @@
+# Gradle & build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+wear/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local config & secrets
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pepk
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# HarmonyOS DevEco Studio artifacts
+watch-harmonyos/.hvigor/
+watch-harmonyos/.preview/
+watch-harmonyos/build/
+watch-harmonyos/oh_modules/
+watch-harmonyos/node_modules/
+*.hap
+*.app

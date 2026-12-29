@@ -1,0 +1,10 @@
+{
+  "name": "wristroute-watch",
+  "version": "1.1.0",
+  "description": "WristRoute companion for HarmonyOS lite wearables (Watch GT series)",
+  "main": "",
+  "author": "awd",
+  "license": "SEE LICENSE IN REPOSITORY ROOT",
+  "dependencies": {},
+  "devDependencies": {}
+}

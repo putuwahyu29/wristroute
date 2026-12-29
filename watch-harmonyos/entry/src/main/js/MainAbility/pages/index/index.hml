@@ -1,0 +1,67 @@
+<div class="container" onclick="cycleMode">
+  <!-- EDITORIAL TEXT MODE -->
+  <div if="{{ mode === 'text' }}" class="face text-face">
+    <div class="top-strip">
+      <div class="status-dot"></div>
+      <text class="clock">{{ clock }} · {{ sourceTag }}</text>
+    </div>
+    <div class="text-center-group">
+      <div class="text-hero-row">
+        <div class="arrow-disc">
+          <text class="arrow-editorial">{{ arrowGlyph }}</text>
+        </div>
+        <text class="dist-editorial">{{ distanceText }}</text>
+      </div>
+      <div class="hairline"></div>
+      <text class="street-editorial">{{ streetName }}</text>
+    </div>
+    <div class="eta-pill">
+      <text class="eta-text">{{ telemetryStale ? 'BASI · ' : '' }}{{ etaText }}</text>
+    </div>
+  </div>
+
+  <!-- MINIMAL COCKPIT HUD MODE -->
+  <div if="{{ mode === 'hud' }}" class="face hud-face">
+    <div class="top-strip">
+      <div class="status-dot"></div>
+      <text class="cockpit-top">{{ clock }} · {{ dirLabel }}</text>
+    </div>
+    <div class="hud-center-group">
+      <text class="arrow-cockpit">{{ arrowGlyph }}</text>
+      <text class="dist-cockpit">{{ distanceText }}</text>
+      <div class="seg-row">
+        <div class="{{ filledSegments >= 1 ? 'seg-on' : 'seg-off' }}"></div>
+        <div class="{{ filledSegments >= 2 ? 'seg-on' : 'seg-off' }}"></div>
+        <div class="{{ filledSegments >= 3 ? 'seg-on' : 'seg-off' }}"></div>
+        <div class="{{ filledSegments >= 4 ? 'seg-on' : 'seg-off' }}"></div>
+        <div class="{{ filledSegments >= 5 ? 'seg-on' : 'seg-off' }}"></div>
+      </div>
+      <text class="street-cockpit">{{ streetName }}</text>
+    </div>
+    <text class="speed-minimal">{{ telemetryStale ? 'BASI · ' : '' }}{{ speedKmh > 0 ? speedKmh : '—' }} km/h</text>
+  </div>
+
+  <!-- CARTOGRAPHIC MAP MODE -->
+  <div if="{{ mode === 'map' }}" class="face map-face">
+    <image if="{{ hasMapImage }}" src="{{ mapImagePath }}" class="map-bg"></image>
+    <div class="map-top-capsule">
+      <text class="arrow-cap">{{ arrowGlyph }}</text>
+      <text class="dist-cap">{{ distanceText }}</text>
+    </div>
+    <div class="map-mid-row">
+      <div class="compass-badge">
+        <text class="compass-n">N</text>
+      </div>
+      <div if="{{ mapStale }}" class="map-tag-box">
+        <text class="map-tag">BASI</text>
+      </div>
+      <div class="map-tag-box">
+        <div class="scale-bar"></div>
+        <text class="map-tag">{{ hasRouteOverlay ? 'GPX' : 'OSM' }}</text>
+      </div>
+    </div>
+    <div class="map-bottom-pill">
+      <text class="street-map">{{ streetName }}</text>
+    </div>
+  </div>
+</div>

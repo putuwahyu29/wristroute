@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "app_name": "WristRoute",
+    "waiting_phone": "Waiting for phone",
+    "disconnected": "Phone disconnected",
+    "stale": "STALE"
+  }
+}

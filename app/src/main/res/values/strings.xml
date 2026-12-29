@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WristRoute</string>
+    <string name="listener_service_name">WristRoute Pembaca Navigasi</string>
+    <string name="channel_nav_name">Arah Navigasi Smartwatch</string>
+    <string name="channel_nav_description">Notifikasi arah belok dari Google Maps yang diteruskan ke smartwatch atau smartband</string>
+    <string name="channel_live_nav_name">Navigasi Live WristRoute</string>
+    <string name="channel_live_nav_description">Panduan rute yang sedang berjalan di latar belakang</string>
+    <string name="live_nav_stop">Berhenti</string>
+    <string name="live_nav_waiting_title">WristRoute · Menunggu GPS</string>
+    <string name="live_nav_waiting_text">Mencari sinyal lokasi untuk memulai panduan</string>
+    <string name="live_nav_arrived_title">WristRoute · Tiba</string>
+    <string name="live_nav_arrived_text">Kamu sudah sampai di tujuan</string>
+    <string name="live_nav_permission_title">WristRoute · Izin lokasi diperlukan</string>
+    <string name="live_nav_permission_text">Panduan berhenti. Izinkan lokasi untuk WristRoute lalu mulai lagi.</string>
+    <string name="live_nav_location_off_title">WristRoute · Lokasi mati</string>
+    <string name="live_nav_location_off_text">Nyalakan lokasi HP agar panduan bisa berjalan.</string>
+</resources>

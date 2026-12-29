@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "app_name": "WristRoute",
+    "waiting_phone": "Menunggu HP",
+    "disconnected": "HP terputus",
+    "stale": "BASI"
+  }
+}

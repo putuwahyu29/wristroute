@@ -1,0 +1,171 @@
+name: Build HarmonyOS HAP (Lite Wearable)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sign_hap:
+        description: 'Sign HAP with Huawei Developer secrets (.p12 / .cer / .p7b)'
+        type: boolean
+        required: false
+        default: true
+
+jobs:
+  validate-harmonyos-source:
+    name: Validate HarmonyOS JS/HML/JSON Source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate config.json & index.js syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('watch-harmonyos/entry/src/main/config.json', 'utf8'));
+            if (!cfg.app || !cfg.module || !cfg.module.deviceType.includes('liteWearable')) {
+              throw new Error('Invalid Lite Wearable config.json');
+            }
+            console.log('config.json OK:', cfg.app.bundleName, cfg.app.version.name);
+          "
+          node --input-type=module --check < watch-harmonyos/entry/src/main/js/MainAbility/pages/index/index.js
+          echo "index.js syntax OK"
+
+  build-hap:
+    name: Build & Sign .hap (requires Huawei CLI & secrets)
+    needs: validate-harmonyos-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check prerequisites (CLI tools & project wrapper)
+        id: check
+        env:
+          CLI_TOOLS_URL: ${{ secrets.HARMONYOS_CLI_TOOLS_URL }}
+        run: |
+          MISSING=0
+          if [ -z "$CLI_TOOLS_URL" ]; then
+            echo "::warning::Secret HARMONYOS_CLI_TOOLS_URL belum diisi. Huawei mewajibkan login Developer untuk mengunduh commandline-tools-linux-*.zip."
+            MISSING=1
+          fi
+          if [ ! -f "watch-harmonyos/build-profile.json5" ] || [ ! -f "watch-harmonyos/hvigorfile.ts" ]; then
+            echo "::warning::watch-harmonyos/ belum memiliki file proyek DevEco Studio (build-profile.json5 / hvigorfile.ts). Buka sekali di DevEco Studio (Lite Wearable) lalu commit file konfigurasi proyeknya."
+            MISSING=1
+          fi
+          if [ "$MISSING" -eq 1 ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Lihat watch-harmonyos/WATCH_SETUP_GUIDE.md untuk panduan aktivasi build .hap di GitHub Actions."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stop with instructions when prerequisites are missing
+        if: steps.check.outputs.ready != 'true'
+        run: |
+          echo "Build .hap dilewati karena prasyarat Huawei Developer belum lengkap."
+          echo "1. Tambahkan secret HARMONYOS_CLI_TOOLS_URL (URL unduhan pribadi commandline-tools-linux-*.zip)."
+          echo "2. Buka watch-harmonyos/ di DevEco Studio (Lite Wearable) agar build-profile.json5, oh-package.json5, dan hvigorfile.ts terbuat lalu push ke repo."
+          echo "3. (Opsional untuk signing) Tambahkan HARMONYOS_P12_BASE64, HARMONYOS_CER_BASE64, HARMONYOS_P7B_BASE64, HARMONYOS_KEY_ALIAS, HARMONYOS_STORE_PASS, HARMONYOS_KEY_PASS."
+          exit 1
+
+      - name: Install Linux dependencies
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends unzip jq libgl1
+
+      - name: Set up JDK 17
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download & extract HarmonyOS Command Line Tools
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CLI_TOOLS_URL: ${{ secrets.HARMONYOS_CLI_TOOLS_URL }}
+        run: |
+          mkdir -p "$HOME/harmonyos-cli"
+          curl -fsSL "$CLI_TOOLS_URL" -o /tmp/harmonyos-cli.zip
+          unzip -q /tmp/harmonyos-cli.zip -d "$HOME/harmonyos-cli"
+          rm -f /tmp/harmonyos-cli.zip
+          CLI_ROOT="$(find "$HOME/harmonyos-cli" -maxdepth 2 -type d -name 'command-line-tools' | head -n 1)"
+          if [ -z "$CLI_ROOT" ]; then
+            CLI_ROOT="$HOME/harmonyos-cli"
+          fi
+          echo "CLI_ROOT=$CLI_ROOT" >> "$GITHUB_ENV"
+          echo "NODE_HOME=$CLI_ROOT/tool/node" >> "$GITHUB_ENV"
+          echo "DEVECO_SDK_HOME=$CLI_ROOT/sdk" >> "$GITHUB_ENV"
+          echo "$CLI_ROOT/bin" >> "$GITHUB_PATH"
+          echo "$CLI_ROOT/tool/node/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies & assemble HAP
+        if: steps.check.outputs.ready == 'true'
+        working-directory: watch-harmonyos
+        run: |
+          ohpm install --all
+          hvigorw clean --no-daemon
+          hvigorw assembleHap --mode module -p product=default -p buildMode=debug --no-daemon
+          mkdir -p ../dist-hap
+          find entry/build -name '*.hap' -exec cp {} ../dist-hap/ \;
+          ls -lh ../dist-hap/
+
+      - name: Sign HAP manually for Lite Wearable (if enabled & secrets present)
+        if: steps.check.outputs.ready == 'true' && inputs.sign_hap == true
+        env:
+          P12_B64: ${{ secrets.HARMONYOS_P12_BASE64 }}
+          CER_B64: ${{ secrets.HARMONYOS_CER_BASE64 }}
+          P7B_B64: ${{ secrets.HARMONYOS_P7B_BASE64 }}
+          KEY_ALIAS: ${{ secrets.HARMONYOS_KEY_ALIAS }}
+          STORE_PASS: ${{ secrets.HARMONYOS_STORE_PASS }}
+          KEY_PASS: ${{ secrets.HARMONYOS_KEY_PASS }}
+        run: |
+          if [ -z "$P12_B64" ] || [ -z "$CER_B64" ] || [ -z "$P7B_B64" ] || [ -z "$KEY_ALIAS" ] || [ -z "$STORE_PASS" ] || [ -z "$KEY_PASS" ]; then
+            echo "::warning::Signing secrets belum lengkap — hanya mengunggah .hap unsigned."
+            exit 0
+          fi
+
+          SIGN_DIR="/tmp/hm-sign"
+          mkdir -p "$SIGN_DIR"
+          echo "$P12_B64" | base64 -d > "$SIGN_DIR/keystore.p12"
+          echo "$CER_B64" | base64 -d > "$SIGN_DIR/app.cer"
+          echo "$P7B_B64" | base64 -d > "$SIGN_DIR/app.p7b"
+
+          SIGN_TOOL_DIR="$(find "$CLI_ROOT/sdk" -type f -name 'hap-sign-tool.jar' -printf '%h\n' | head -n 1)"
+          if [ -z "$SIGN_TOOL_DIR" ]; then
+            echo "::error::hap-sign-tool.jar tidak ditemukan di $CLI_ROOT/sdk"
+            exit 1
+          fi
+
+          UNSIGNED_HAP="$(find dist-hap -name '*.hap' | head -n 1)"
+          echo "Signing $UNSIGNED_HAP using $SIGN_TOOL_DIR/hap-sign-tool.jar"
+
+          cd "$SIGN_TOOL_DIR"
+          java -jar hap-sign-tool.jar sign-app \
+            -keyAlias "$KEY_ALIAS" \
+            -signAlg "SHA256withECDSA" \
+            -mode "localSign" \
+            -appCertFile "$SIGN_DIR/app.cer" \
+            -profileFile "$SIGN_DIR/app.p7b" \
+            -inFile "$GITHUB_WORKSPACE/$UNSIGNED_HAP" \
+            -keystoreFile "$SIGN_DIR/keystore.p12" \
+            -outFile "$GITHUB_WORKSPACE/dist-hap/WristRoute-watch-signed.hap" \
+            -keyPwd "$KEY_PASS" \
+            -keystorePwd "$STORE_PASS" \
+            -signCode 1
+
+          rm -rf "$SIGN_DIR"
+          ls -lh "$GITHUB_WORKSPACE/dist-hap/"
+
+      - name: Upload HAP artifact
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: WristRoute-HarmonyOS-HAP
+          path: dist-hap/*.hap
+          retention-days: 30

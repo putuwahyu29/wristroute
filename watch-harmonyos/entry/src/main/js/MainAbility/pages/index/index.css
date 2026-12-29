@@ -1,0 +1,260 @@
+.container {
+  width: 466px;
+  height: 466px;
+  background-color: #090b0c;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.face {
+  width: 466px;
+  height: 466px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 34px;
+  padding-bottom: 34px;
+  padding-left: 42px;
+  padding-right: 42px;
+}
+
+.top-strip {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #7dc2b5;
+  margin-right: 10px;
+}
+
+.clock {
+  font-size: 20px;
+  color: #939c9f;
+  letter-spacing: 1px;
+}
+
+.text-center-group {
+  flex-direction: column;
+  align-items: center;
+  width: 382px;
+}
+
+.text-hero-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-disc {
+  width: 96px;
+  height: 96px;
+  border-radius: 48px;
+  background-color: rgba(125, 194, 181, 0.14);
+  border: 2px solid rgba(125, 194, 181, 0.42);
+  align-items: center;
+  justify-content: center;
+  margin-right: 22px;
+}
+
+.arrow-editorial {
+  font-size: 56px;
+  color: #7dc2b5;
+}
+
+.dist-editorial {
+  font-size: 62px;
+  color: #f2f4f0;
+  font-weight: bold;
+}
+
+.hairline {
+  width: 244px;
+  height: 2px;
+  background-color: #23292c;
+  margin-top: 20px;
+  margin-bottom: 18px;
+}
+
+.street-editorial {
+  font-size: 26px;
+  color: #f2f4f0;
+  text-align: center;
+}
+
+.eta-pill {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-radius: 20px;
+  background-color: #15191c;
+  border: 1px solid #23292c;
+}
+
+.eta-text {
+  font-size: 19px;
+  color: #939c9f;
+  text-align: center;
+}
+
+.cockpit-top {
+  font-size: 19px;
+  color: #939c9f;
+  letter-spacing: 1px;
+}
+
+.hud-center-group {
+  flex-direction: column;
+  align-items: center;
+  width: 382px;
+}
+
+.arrow-cockpit {
+  font-size: 94px;
+  color: #f2f4f0;
+}
+
+.dist-cockpit {
+  font-size: 58px;
+  color: #f2f4f0;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.seg-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 248px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.seg-on {
+  width: 44px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #7dc2b5;
+}
+
+.seg-off {
+  width: 44px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #23292c;
+}
+
+.street-cockpit {
+  font-size: 24px;
+  color: #d5dad7;
+  text-align: center;
+}
+
+.speed-minimal {
+  font-size: 26px;
+  color: #f2f4f0;
+  font-weight: bold;
+}
+
+.map-face {
+  padding: 0px;
+  justify-content: space-between;
+}
+
+.map-bg {
+  width: 466px;
+  height: 466px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+
+.map-top-capsule {
+  margin-top: 32px;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-radius: 30px;
+  background-color: rgba(10, 12, 13, 0.92);
+  border: 2px solid #23292c;
+  flex-direction: row;
+  align-items: center;
+}
+
+.arrow-cap {
+  font-size: 32px;
+  color: #7dc2b5;
+  margin-right: 12px;
+}
+
+.dist-cap {
+  font-size: 28px;
+  color: #f2f4f0;
+  font-weight: bold;
+}
+
+.map-mid-row {
+  width: 420px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.compass-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  background-color: rgba(10, 12, 13, 0.82);
+  border: 1px solid #23292c;
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-n {
+  font-size: 16px;
+  color: #7dc2b5;
+  font-weight: bold;
+}
+
+.map-tag-box {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.scale-bar {
+  width: 48px;
+  height: 4px;
+  background-color: rgba(242, 244, 240, 0.8);
+  margin-bottom: 4px;
+}
+
+.map-tag {
+  font-size: 15px;
+  color: rgba(242, 244, 240, 0.78);
+}
+
+.map-bottom-pill {
+  margin-bottom: 34px;
+  padding-left: 22px;
+  padding-right: 22px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-radius: 20px;
+  background-color: rgba(10, 12, 13, 0.9);
+  border: 1px solid #23292c;
+}
+
+.street-map {
+  font-size: 22px;
+  color: #f2f4f0;
+  text-align: center;
+}
