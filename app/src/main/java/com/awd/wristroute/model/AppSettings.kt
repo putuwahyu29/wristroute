@@ -18,7 +18,11 @@ enum class ThemeMode {
 enum class ArrowStyle {
     GEOMETRIC_BLOCKS,
     SOLID_PIXEL,
-    COMPACT_UNICODE
+    COMPACT_UNICODE,
+    STANDARD_ARROW,
+    ASCII_SIMPLE,
+    MONO_DOT_GRID,
+    TEXT_ONLY
 }
 
 enum class BandScreenProfile(val maxTitleChars: Int, val maxStreetChars: Int, val streetMaxLines: Int) {

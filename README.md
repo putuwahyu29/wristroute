@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Wear%20OS-green?style=flat-square&logo=android" alt="Platform">
   <img src="https://img.shields.io/badge/Language-Kotlin-purple?style=flat-square&logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-blue?style=flat-square&logo=jetpackcompose" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Version-v1.0.0-0ea5e9?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.0.1-0ea5e9?style=flat-square" alt="Version">
 </p>
 
 **WristRoute** is an open-source Android companion app that forwards turn-by-turn navigation from **Google Maps** and **OpenStreetMap / GPX routes** to your smartwatch or smartband. It also includes a standalone **Wear OS** app (`:wear`) and a **HarmonyOS Lite Wearable** companion source project (`watch-harmonyos/`) for Huawei Watch GT devices.

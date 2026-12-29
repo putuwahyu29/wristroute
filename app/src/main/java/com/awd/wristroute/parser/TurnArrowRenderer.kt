@@ -86,16 +86,16 @@ object TurnArrowRenderer {
         TurnDirection.U_TURN_LEFT to listOf(
             ".◢■■◣",
             ".■..■",
-            "◥■◤.■",
-            ".▼..■",
-            "....■"
+            ".■..■",
+            "■■■.■",
+            "◥■◤.■"
         ),
         TurnDirection.U_TURN_RIGHT to listOf(
             "◢■■◣.",
             "■..■.",
-            "■.◥■◤",
-            "■..▼.",
-            "■...."
+            "■..■.",
+            "■.■■■",
+            "■.◥■◤"
         ),
         TurnDirection.ROUNDABOUT to listOf(
             ".◢■◣.",
@@ -187,16 +187,16 @@ object TurnArrowRenderer {
         TurnDirection.U_TURN_LEFT to listOf(
             ".■■■■",
             ".■..■",
-            "■■■.■",
             ".■..■",
-            "....■"
+            "■■■.■",
+            ".■..■"
         ),
         TurnDirection.U_TURN_RIGHT to listOf(
             "■■■■.",
             "■..■.",
-            "■.■■■",
             "■..■.",
-            "■...."
+            "■.■■■",
+            "■..■."
         ),
         TurnDirection.ROUNDABOUT to listOf(
             ".■■■.",
@@ -240,11 +240,50 @@ object TurnArrowRenderer {
         TurnDirection.ARRIVE to "●"
     )
 
+    // Standard Unicode directional arrows for Wear OS / Samsung / Garmin / Amazfit fonts.
+    private val standardArrows: Map<TurnDirection, String> = mapOf(
+        TurnDirection.STRAIGHT to "↑",
+        TurnDirection.LEFT to "←",
+        TurnDirection.RIGHT to "→",
+        TurnDirection.SLIGHT_LEFT to "↖",
+        TurnDirection.SLIGHT_RIGHT to "↗",
+        TurnDirection.SHARP_LEFT to "↙",
+        TurnDirection.SHARP_RIGHT to "↘",
+        TurnDirection.KEEP_LEFT to "↖↑",
+        TurnDirection.KEEP_RIGHT to "↑↗",
+        TurnDirection.U_TURN_LEFT to "↺",
+        TurnDirection.U_TURN_RIGHT to "↻",
+        TurnDirection.ROUNDABOUT to "⟳",
+        TurnDirection.MERGE to "↗↖",
+        TurnDirection.ARRIVE to "◎"
+    )
+
+    // Pure ASCII arrows guaranteed to render on every smartwatch/band firmware.
+    private val asciiArrows: Map<TurnDirection, String> = mapOf(
+        TurnDirection.STRAIGHT to "^",
+        TurnDirection.LEFT to "<-",
+        TurnDirection.RIGHT to "->",
+        TurnDirection.SLIGHT_LEFT to "<^",
+        TurnDirection.SLIGHT_RIGHT to "^>",
+        TurnDirection.SHARP_LEFT to "<<",
+        TurnDirection.SHARP_RIGHT to ">>",
+        TurnDirection.KEEP_LEFT to "<|",
+        TurnDirection.KEEP_RIGHT to "|>",
+        TurnDirection.U_TURN_LEFT to "<-U",
+        TurnDirection.U_TURN_RIGHT to "U->",
+        TurnDirection.ROUNDABOUT to "(O)",
+        TurnDirection.MERGE to "><",
+        TurnDirection.ARRIVE to "[X]"
+    )
+
     fun rawMatrix(direction: TurnDirection, style: ArrowStyle): List<String> {
         return when (style) {
             ArrowStyle.GEOMETRIC_BLOCKS -> geometricMatrices.getValue(direction)
-            ArrowStyle.SOLID_PIXEL -> solidPixelMatrices.getValue(direction)
+            ArrowStyle.SOLID_PIXEL, ArrowStyle.MONO_DOT_GRID -> solidPixelMatrices.getValue(direction)
             ArrowStyle.COMPACT_UNICODE -> listOf(compactSymbols.getValue(direction))
+            ArrowStyle.STANDARD_ARROW -> listOf(standardArrows.getValue(direction))
+            ArrowStyle.ASCII_SIMPLE -> listOf(asciiArrows.getValue(direction))
+            ArrowStyle.TEXT_ONLY -> emptyList()
         }
     }
 
@@ -254,10 +293,13 @@ object TurnArrowRenderer {
         spacer: String = DEFAULT_SPACER
     ): String {
         val rows = rawMatrix(direction, style)
-        return if (style == ArrowStyle.COMPACT_UNICODE) {
-            rows.first()
-        } else {
-            rows.joinToString("\n") { row ->
+        return when (style) {
+            ArrowStyle.COMPACT_UNICODE, ArrowStyle.STANDARD_ARROW, ArrowStyle.ASCII_SIMPLE -> rows.first()
+            ArrowStyle.MONO_DOT_GRID -> rows.joinToString("\n") { row ->
+                row.replace("■", "●").replace(".", "\u3000")
+            }
+            ArrowStyle.TEXT_ONLY -> ""
+            ArrowStyle.GEOMETRIC_BLOCKS, ArrowStyle.SOLID_PIXEL -> rows.joinToString("\n") { row ->
                 row.replace(".", spacer)
             }
         }
@@ -312,7 +354,9 @@ object TurnArrowRenderer {
         }
 
         val parts = mutableListOf<String>()
-        parts += arrowBlock
+        if (arrowBlock.isNotEmpty()) {
+            parts += arrowBlock
+        }
         if (streetLine != null) {
             parts += streetLine
         }

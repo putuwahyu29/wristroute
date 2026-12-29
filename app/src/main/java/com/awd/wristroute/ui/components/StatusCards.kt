@@ -135,6 +135,7 @@ fun ForwardingHeroCard(
 @Composable
 fun PermissionChecklistCard(
     notificationAccessGranted: Boolean,
+    listenerConnected: Boolean = true,
     postNotificationGranted: Boolean,
     batteryOptimizationIgnored: Boolean,
     strings: AppStrings,
@@ -144,6 +145,7 @@ fun PermissionChecklistCard(
     onOpenAppInfo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val notifAccessHealthy = notificationAccessGranted && listenerConnected
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -161,8 +163,12 @@ fun PermissionChecklistCard(
             PermissionRow(
                 icon = Icons.Rounded.NotificationsActive,
                 title = strings.permNotifAccessTitle,
-                description = strings.permNotifAccessDesc,
-                granted = notificationAccessGranted,
+                description = if (notificationAccessGranted && !listenerConnected) {
+                    strings.permNotifMasterOffDesc
+                } else {
+                    strings.permNotifAccessDesc
+                },
+                granted = notifAccessHealthy,
                 activeBadge = strings.permActiveBadge,
                 buttonLabel = strings.permNotifAccessBtn,
                 onClick = onOpenNotificationAccess
@@ -192,7 +198,7 @@ fun PermissionChecklistCard(
                 onClick = onOpenBatterySettings
             )
 
-            if (!notificationAccessGranted) {
+            if (!notifAccessHealthy) {
                 Spacer(modifier = Modifier.height(4.dp))
                 var restrictedExpanded by remember { mutableStateOf(false) }
                 TextButton(

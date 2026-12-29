@@ -35,6 +35,7 @@ data class AppStrings(
     val permissionsTitle: String,
     val permNotifAccessTitle: String,
     val permNotifAccessDesc: String,
+    val permNotifMasterOffDesc: String,
     val permNotifAccessBtn: String,
     val permPostNotifTitle: String,
     val permPostNotifDesc: String,
@@ -68,6 +69,7 @@ data class AppStrings(
     val notifNeededToast: String,
 
     val setupGuideTitle: String,
+    val liveUpdatesSettingsBtn: String,
     val setupSteps: List<String>,
 
     val gpxCardTitle: String,
@@ -164,13 +166,17 @@ data class AppStrings(
         ArrowStyle.GEOMETRIC_BLOCKS -> if (isEnglish) "Blocks & Triangles" else "Kotak & Segitiga"
         ArrowStyle.SOLID_PIXEL -> if (isEnglish) "Solid Pixel" else "Pixel Kotak"
         ArrowStyle.COMPACT_UNICODE -> if (isEnglish) "Single Symbol" else "Simbol Ringkas"
+        ArrowStyle.STANDARD_ARROW -> if (isEnglish) "Standard Arrows" else "Panah Standar"
+        ArrowStyle.ASCII_SIMPLE -> if (isEnglish) "Plain ASCII" else "ASCII Universal"
+        ArrowStyle.MONO_DOT_GRID -> if (isEnglish) "Dot Grid (No Hangul Space)" else "Grid Titik (Tanpa Hangul)"
+        ArrowStyle.TEXT_ONLY -> if (isEnglish) "Text Only" else "Teks Saja"
     }
 
     fun arrowStyleDesc(style: ArrowStyle): String = when (style) {
         ArrowStyle.GEOMETRIC_BLOCKS -> if (isEnglish) {
-            "Geometric arrows (■ ◢ ◣ ◤ ◥)"
+            "Geometric arrows (■ ◢ ◣ ◤ ◥) — best for Huawei GT/Band"
         } else {
-            "Panah blok geometris (■ ◢ ◣ ◤ ◥)"
+            "Panah blok geometris (■ ◢ ◣ ◤ ◥) — optimal di Huawei GT/Band"
         }
         ArrowStyle.SOLID_PIXEL -> if (isEnglish) {
             "Solid squares only (■)"
@@ -181,6 +187,26 @@ data class AppStrings(
             "Non-emoji 1-line symbols (▲ ◀ ▶ ◤ ◥ ○ ●)"
         } else {
             "Simbol 1 baris non-emoji (▲ ◀ ▶ ◤ ◥ ○ ●)"
+        }
+        ArrowStyle.STANDARD_ARROW -> if (isEnglish) {
+            "Classic Unicode arrows (↑ ← → ↖ ↗ ↺ ↻) — Wear OS / Galaxy / Garmin"
+        } else {
+            "Panah Unicode klasik (↑ ← → ↖ ↗ ↺ ↻) — Wear OS / Galaxy / Garmin"
+        }
+        ArrowStyle.ASCII_SIMPLE -> if (isEnglish) {
+            "Pure ASCII text (^ <- -> <-U) — works on every firmware"
+        } else {
+            "Teks ASCII murni (^ <- -> <-U) — terbaca di semua firmware"
+        }
+        ArrowStyle.MONO_DOT_GRID -> if (isEnglish) {
+            "Dot matrix (●) with wide spaces (for bands that collapse filler spaces)"
+        } else {
+            "Matriks titik (●) dengan spasi lebar (untuk band yang menghapus filler)"
+        }
+        ArrowStyle.TEXT_ONLY -> if (isEnglish) {
+            "No arrow glyph — clean distance, direction & street name only"
+        } else {
+            "Tanpa simbol panah — hanya jarak, arah & nama jalan"
         }
     }
 
@@ -318,15 +344,25 @@ data class AppStrings(
 
     fun dynamicSetupSteps(brand: WatchBrand): List<String> {
         val companion = brandCompanionLabel(brand)
-        val firstStep = if (isEnglish) {
-            "Open $companion, enable WristRoute alerts, and turn off Google Maps alerts."
+        val installStep = if (isEnglish) {
+            "Complete the permission checklist above (Notification Access, Post Notifications, and Unrestricted Battery)."
         } else {
-            "Buka $companion, aktifkan notifikasi WristRoute, matikan notifikasi Google Maps."
+            "Selesaikan checklist izin di atas (Akses Notifikasi, Kirim Notifikasi, dan Optimasi Baterai dimatikan)."
+        }
+        val companionStep = if (isEnglish) {
+            "Open $companion, enable notifications for WristRoute, and disable notifications for Google Maps."
+        } else {
+            "Buka $companion, aktifkan notifikasi WristRoute, lalu matikan notifikasi Google Maps."
         }
         val liveUpdatesStep = if (isEnglish) {
-            "If turns aren't detected: Settings → Apps → Maps → Notifications → turn off \"Live Updates\"."
+            "Turn off Google Maps Live Updates: tap the button below (Settings → Apps → Maps → Notifications → turn off \"Live Updates\")."
         } else {
-            "Jika arah tidak terbaca: Setelan → Aplikasi → Maps → Notifikasi → matikan \"Live Updates\"."
+            "Matikan Live Updates Google Maps: ketuk tombol di bawah (Setelan → Aplikasi → Maps → Notifikasi → matikan \"Live Updates\")."
+        }
+        val firstNavStep = if (isEnglish) {
+            "Tap Send Test to confirm it reaches your watch, then open Google Maps and start navigation — turns appear automatically."
+        } else {
+            "Ketuk Kirim Tes untuk memastikan sampai ke jam, lalu buka Google Maps dan mulai navigasi — arah akan muncul otomatis."
         }
         val extraStep = when (brand) {
             WatchBrand.HUAWEI -> if (isEnglish) {
@@ -346,7 +382,7 @@ data class AppStrings(
             }
             WatchBrand.XIAOMI, WatchBrand.OTHER -> null
         }
-        return listOfNotNull(firstStep, liveUpdatesStep, extraStep)
+        return listOfNotNull(installStep, companionStep, liveUpdatesStep, firstNavStep, extraStep)
     }
 
     val isEnglish: Boolean get() = titleSettings == "Settings"
@@ -386,6 +422,7 @@ private val IndonesianStrings = AppStrings(
     permissionsTitle = "Izin Android",
     permNotifAccessTitle = "Akses Notifikasi",
     permNotifAccessDesc = "Membaca arah dari Google Maps",
+    permNotifMasterOffDesc = "Toggle utama akses notifikasi mati atau layanan belum terhubung. Ketuk untuk mengaktifkan ulang.",
     permNotifAccessBtn = "Aktifkan",
     permPostNotifTitle = "Kirim Notifikasi",
     permPostNotifDesc = "Meneruskan arah ke aplikasi jam",
@@ -418,7 +455,8 @@ private val IndonesianStrings = AppStrings(
     notifEnabledToast = "Izin notifikasi aktif",
     notifNeededToast = "Izin notifikasi dibutuhkan",
 
-    setupGuideTitle = "Cara pakai",
+    setupGuideTitle = "Tutorial setup sampai navigasi pertama",
+    liveUpdatesSettingsBtn = "Matikan Live Updates di Maps",
     setupSteps = listOf(
         "Aktifkan notifikasi WristRoute di aplikasi jam, matikan notifikasi Google Maps.",
         "Jika arah tidak terbaca: Setelan → Aplikasi → Maps → Notifikasi → matikan \"Live Updates\"."
@@ -537,6 +575,7 @@ private val EnglishStrings = AppStrings(
     permissionsTitle = "Android Permissions",
     permNotifAccessTitle = "Notification Access",
     permNotifAccessDesc = "Reads turns from Google Maps",
+    permNotifMasterOffDesc = "Master notification access toggle is off or the listener is disconnected. Tap to re-enable.",
     permNotifAccessBtn = "Enable",
     permPostNotifTitle = "Post Notifications",
     permPostNotifDesc = "Forwards arrows to watch app",
@@ -569,7 +608,8 @@ private val EnglishStrings = AppStrings(
     notifEnabledToast = "Notifications enabled",
     notifNeededToast = "Notification permission required",
 
-    setupGuideTitle = "How it works",
+    setupGuideTitle = "Setup tutorial to first navigation",
+    liveUpdatesSettingsBtn = "Turn off Live Updates in Maps",
     setupSteps = listOf(
         "Enable WristRoute alerts in your watch app and turn off Google Maps alerts.",
         "If turns aren't detected: Settings → Apps → Maps → Notifications → turn off \"Live Updates\"."

@@ -34,7 +34,7 @@ import kotlin.math.tan
 object OsmTileHelper {
 
     private const val TILE_SIZE = 256
-    private const val USER_AGENT = "WristRoute/1.0.0 (Android Watch Map Snapshot)"
+    private const val USER_AGENT = "WristRoute/1.0.1 (Android Watch Map Snapshot)"
     private const val MAX_CACHE_FILES = 80
 
     suspend fun renderRealOsmSnapshot(

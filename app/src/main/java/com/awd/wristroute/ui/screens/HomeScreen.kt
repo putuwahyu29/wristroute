@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -96,6 +97,7 @@ fun HomeScreen(
     onOpenBatterySettings: () -> Unit,
     onOpenAppInfo: () -> Unit,
     onOpenGoogleMaps: () -> Unit,
+    onOpenMapsNotificationSettings: () -> Unit = {},
     onOpenCompanionApp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -119,10 +121,11 @@ fun HomeScreen(
             )
         }
 
-        if (!allPermissionsReady || !batteryOptimizationIgnored) {
+        if (!allPermissionsReady || !listenerConnected || !batteryOptimizationIgnored) {
             item {
                 PermissionChecklistCard(
                     notificationAccessGranted = notificationAccessGranted,
+                    listenerConnected = listenerConnected,
                     postNotificationGranted = postNotificationGranted,
                     batteryOptimizationIgnored = batteryOptimizationIgnored,
                     strings = strings,
@@ -313,7 +316,8 @@ fun HomeScreen(
         item {
             SmartwatchSetupGuideCard(
                 strings = strings,
-                brand = settings.watchBrand
+                brand = settings.watchBrand,
+                onOpenMapsNotificationSettings = onOpenMapsNotificationSettings
             )
         }
 
@@ -326,7 +330,8 @@ fun HomeScreen(
 @Composable
 private fun SmartwatchSetupGuideCard(
     strings: AppStrings,
-    brand: com.awd.wristroute.model.WatchBrand
+    brand: com.awd.wristroute.model.WatchBrand,
+    onOpenMapsNotificationSettings: () -> Unit
 ) {
     val steps = strings.dynamicSetupSteps(brand)
     Surface(
@@ -356,6 +361,14 @@ private fun SmartwatchSetupGuideCard(
                 if (index < steps.lastIndex) {
                     Spacer(modifier = Modifier.height(8.dp))
                 }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            FilledTonalButton(
+                onClick = onOpenMapsNotificationSettings,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(strings.liveUpdatesSettingsBtn)
             }
         }
     }

@@ -1,5 +1,14 @@
 # Changelog WristRoute
 
+## 1.0.1 — Feedback Fixes, Universal Notification Styles & Auto-Update
+- Fixed U-turn geometric and solid arrow matrices (removed emoji triangle `▼` and moved arrowhead to bottom leg).
+- Setup checklist now detects disconnected notification listener master toggle (`listenerConnected`) with direct deep-link for unrestricted battery optimization.
+- Added full setup tutorial to first navigation plus direct deep-link button to disable Google Maps Live Updates.
+- Added 4 universal notification/arrow formats (`STANDARD_ARROW`, `ASCII_SIMPLE`, `MONO_DOT_GRID`, `TEXT_ONLY`) visible in Settings and live preview.
+- Added **Share Notification Test Report** button in Settings for easier cross-brand troubleshooting.
+- Added silent automatic update check on app launch (12-hour throttle) with direct APK download dialog and homepage link (`https://huawrist.biz.id`) in About.
+- Bumped `:app` and `:wear` (plus `User-Agent` headers) to `1.0.1` (`versionCode = 2`).
+
 ## [Unreleased] — Public Open-Source Standardization
 - Standardized repository name to `wristroute` and updated in-app update checker URLs.
 - Switched license to **MIT** (`Agus Wahyu Dupayana (@putuwahyu29)`).

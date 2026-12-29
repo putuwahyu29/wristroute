@@ -35,6 +35,12 @@ class TurnArrowRendererTest {
         assertEquals("...◣.", right.first())
         val merge = TurnArrowRenderer.rawMatrix(TurnDirection.MERGE, ArrowStyle.GEOMETRIC_BLOCKS)
         assertEquals(".◢◣.", merge.first())
+        val uTurnLeft = TurnArrowRenderer.rawMatrix(TurnDirection.U_TURN_LEFT, ArrowStyle.GEOMETRIC_BLOCKS)
+        val uTurnRight = TurnArrowRenderer.rawMatrix(TurnDirection.U_TURN_RIGHT, ArrowStyle.GEOMETRIC_BLOCKS)
+        assertFalse("U_TURN_LEFT should not use emoji triangle ▼", uTurnLeft.joinToString("").contains('▼'))
+        assertFalse("U_TURN_RIGHT should not use emoji triangle ▼", uTurnRight.joinToString("").contains('▼'))
+        assertEquals("◥■◤.■", uTurnLeft.last())
+        assertEquals("■.◥■◤", uTurnRight.last())
     }
 
     @Test
@@ -60,6 +66,27 @@ class TurnArrowRendererTest {
         assertTrue(formatted.arrowBlock.contains('◢'))
         assertTrue(formatted.arrowBlock.contains('■'))
         assertTrue(formatted.arrowBlock.contains('◥'))
+    }
+
+    @Test
+    fun newUniversalArrowStylesRenderCleanly() {
+        val ascii = TurnArrowRenderer.renderArrow(TurnDirection.U_TURN_LEFT, ArrowStyle.ASCII_SIMPLE)
+        assertEquals("<-U", ascii)
+        assertTrue(ascii.all { it.code in 32..126 })
+
+        val std = TurnArrowRenderer.renderArrow(TurnDirection.LEFT, ArrowStyle.STANDARD_ARROW)
+        assertEquals("←", std)
+
+        val dot = TurnArrowRenderer.renderArrow(TurnDirection.LEFT, ArrowStyle.MONO_DOT_GRID)
+        assertTrue(dot.contains('●'))
+        assertFalse(dot.contains('\u3164'))
+
+        val textOnlyFormatted = TurnArrowRenderer.format(
+            NavigationInstruction(TurnDirection.RIGHT, "100 m", streetName = "Jl. Thamrin"),
+            AppSettings(arrowStyle = ArrowStyle.TEXT_ONLY, labelLanguage = LabelLanguage.INDONESIAN)
+        )
+        assertEquals("", textOnlyFormatted.arrowBlock)
+        assertEquals("Jl. Thamrin", textOnlyFormatted.body)
     }
 
     @Test

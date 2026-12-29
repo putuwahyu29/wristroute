@@ -10,7 +10,7 @@ import java.util.Locale
 class RouteService {
 
     companion object {
-        private const val USER_AGENT = "WristRoute/1.0.0 (Android GPX Route Exporter)"
+        private const val USER_AGENT = "WristRoute/1.0.1 (Android GPX Route Exporter)"
         private const val TIMEOUT_MS = 12_000
     }
 

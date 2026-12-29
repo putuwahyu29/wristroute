@@ -239,6 +239,69 @@ private fun WristRouteRoot(
 
     var selectedSampleDirection by remember { mutableStateOf(TurnDirection.LEFT) }
     var showWatchPicker by remember { mutableStateOf(false) }
+    var availableUpdate by remember { mutableStateOf<com.awd.wristroute.update.ReleaseUpdateInfo?>(null) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.getSharedPreferences("wristroute_update_prefs", Context.MODE_PRIVATE)
+        val lastCheck = prefs.getLong("last_auto_check_ms", 0L)
+        val now = System.currentTimeMillis()
+        if (now - lastCheck >= com.awd.wristroute.update.AppUpdateChecker.AUTO_CHECK_INTERVAL_MS) {
+            prefs.edit().putLong("last_auto_check_ms", now).apply()
+            val result = com.awd.wristroute.update.AppUpdateChecker.checkLatestRelease(BuildConfig.VERSION_NAME)
+            if (result is com.awd.wristroute.update.UpdateCheckResult.UpdateAvailable) {
+                availableUpdate = result.info
+            }
+        }
+    }
+
+    availableUpdate?.let { info ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { availableUpdate = null },
+            title = {
+                androidx.compose.material3.Text(
+                    if (strings.isEnglish) "Update Available (v${info.latestVersion})"
+                    else "Pembaruan Tersedia (v${info.latestVersion})"
+                )
+            },
+            text = {
+                androidx.compose.material3.Text(
+                    buildString {
+                        append(
+                            if (strings.isEnglish) {
+                                "A new version of WristRoute (v${info.latestVersion}) is available. You are on v${BuildConfig.VERSION_NAME}."
+                            } else {
+                                "Versi baru WristRoute (v${info.latestVersion}) tersedia. Saat ini Anda memakai v${BuildConfig.VERSION_NAME}."
+                            }
+                        )
+                        if (info.releaseNotes.isNotBlank()) {
+                            append("\n\n")
+                            append(info.releaseNotes.take(400))
+                        }
+                    }
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.Button(
+                    onClick = {
+                        val target = info.apkDownloadUrl ?: info.releaseUrl
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)))
+                        }
+                        availableUpdate = null
+                    }
+                ) {
+                    androidx.compose.material3.Text(
+                        if (strings.isEnglish) "Download Latest APK" else "Unduh APK Terbaru"
+                    )
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { availableUpdate = null }) {
+                    androidx.compose.material3.Text(if (strings.isEnglish) "Later" else "Nanti")
+                }
+            }
+        )
+    }
 
     // Interactive OSM + GPX route builder state
     val routeService = remember { RouteService() }
@@ -786,6 +849,7 @@ private fun WristRouteRoot(
                             scope.launch { snackbarHostState.showSnackbar(strings.mapsNotFoundToast) }
                         }
                     },
+                    onOpenMapsNotificationSettings = { openMapsNotificationSettings(context) },
                     onOpenCompanionApp = {
                         val targetPkg = if (isUniversal) {
                             installedCompanion?.packageName
@@ -972,8 +1036,26 @@ private fun openNotificationListenerSettings(context: Context) {
 }
 
 private fun openBatterySettings(context: Context) {
-    runCatching {
-        context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    val direct = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+        data = Uri.parse("package:${context.packageName}")
+    }
+    if (runCatching { context.startActivity(direct) }.isFailure) {
+        runCatching {
+            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
+    }
+}
+
+private fun openMapsNotificationSettings(context: Context) {
+    val mapsNotif = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+        putExtra(Settings.EXTRA_APP_PACKAGE, MapsNotificationParser.GOOGLE_MAPS_PACKAGE)
+    }
+    if (runCatching { context.startActivity(mapsNotif) }.isFailure) {
+        runCatching {
+            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.parse("package:${MapsNotificationParser.GOOGLE_MAPS_PACKAGE}")
+            })
+        }
     }
 }
 

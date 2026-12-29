@@ -270,6 +270,41 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(strings.sendTestBtn)
                 }
+                Spacer(modifier = Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = {
+                        val report = buildString {
+                            appendLine("WristRoute Notification Compatibility Report")
+                            appendLine("App Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                            appendLine("Android: ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})")
+                            appendLine("Phone: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
+                            appendLine("Watch Brand: ${settings.watchBrand}")
+                            appendLine("Form Factor: ${settings.watchFormFactor}")
+                            appendLine("Screen Profile: ${settings.screenProfile}")
+                            appendLine("Arrow/Format Style: ${settings.arrowStyle}")
+                            appendLine("Eco Mode: ${settings.ecoMode}")
+                            appendLine("Show ETA: ${settings.showEta}")
+                        }
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "WristRoute Compatibility Report")
+                            putExtra(Intent.EXTRA_TEXT, report)
+                        }
+                        runCatching {
+                            context.startActivity(
+                                Intent.createChooser(
+                                    intent,
+                                    if (strings.isEnglish) "Share test report" else "Bagikan laporan tes"
+                                )
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        if (strings.isEnglish) "Share Notification Test Report" else "Bagikan Laporan Tes Notifikasi"
+                    )
+                }
             }
         }
 
@@ -402,6 +437,18 @@ fun SettingsScreen(
                     null -> Unit
                 }
 
+                Spacer(modifier = Modifier.height(8.dp))
+                SystemActionButton(
+                    icon = Icons.AutoMirrored.Rounded.OpenInNew,
+                    label = if (strings.isEnglish) "Open Website (huawrist.biz.id)" else "Buka Website (huawrist.biz.id)",
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdateChecker.HOMEPAGE_URL))
+                            )
+                        }
+                    }
+                )
                 Spacer(modifier = Modifier.height(8.dp))
                 SystemActionButton(
                     icon = Icons.AutoMirrored.Rounded.OpenInNew,

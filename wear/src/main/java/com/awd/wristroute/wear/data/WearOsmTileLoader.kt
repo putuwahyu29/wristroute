@@ -30,7 +30,7 @@ object WearOsmTileLoader {
 
     private const val TILE_SIZE = 256
     private const val MAX_CACHE_FILES = 40
-    private const val USER_AGENT = "WristRouteWear/1.0.0 (Wear OS Standalone Map)"
+    private const val USER_AGENT = "WristRouteWear/1.0.1 (Wear OS Standalone Map)"
 
     suspend fun loadMapAround(
         context: Context,

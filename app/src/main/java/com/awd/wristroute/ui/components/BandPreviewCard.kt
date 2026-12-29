@@ -496,23 +496,36 @@ private fun NotificationCardContent(
                 .weight(1f),
             contentAlignment = if (centered) Alignment.Center else Alignment.CenterStart
         ) {
-            if (settings.arrowStyle == ArrowStyle.COMPACT_UNICODE) {
-                Text(
-                    text = formatted.arrowBlock,
-                    color = BandTextPrimary,
-                    fontSize = if (formatted.arrowBlock.length > 1) 32.sp else 44.sp,
-                    maxLines = 1,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            } else {
-                GeometricArrowCanvas(
-                    matrix = matrix,
-                    color = BandTextPrimary,
-                    modifier = Modifier
-                        .size(arrowSizeDp.dp)
-                        .padding(start = if (centered) 0.dp else 2.dp)
-                )
+            when (settings.arrowStyle) {
+                ArrowStyle.COMPACT_UNICODE, ArrowStyle.STANDARD_ARROW, ArrowStyle.ASCII_SIMPLE -> {
+                    Text(
+                        text = formatted.arrowBlock,
+                        color = BandTextPrimary,
+                        fontSize = if (formatted.arrowBlock.length > 1) 30.sp else 44.sp,
+                        maxLines = 1,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                ArrowStyle.TEXT_ONLY -> {
+                    Text(
+                        text = formatted.streetLine ?: formatted.title,
+                        color = BandTextPrimary,
+                        fontSize = 15.sp,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                ArrowStyle.GEOMETRIC_BLOCKS, ArrowStyle.SOLID_PIXEL, ArrowStyle.MONO_DOT_GRID -> {
+                    GeometricArrowCanvas(
+                        matrix = matrix,
+                        color = BandTextPrimary,
+                        modifier = Modifier
+                            .size(arrowSizeDp.dp)
+                            .padding(start = if (centered) 0.dp else 2.dp)
+                    )
+                }
             }
         }
 

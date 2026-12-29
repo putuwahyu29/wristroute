@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Wear%20OS-green?style=flat-square&logo=android" alt="Platform">
   <img src="https://img.shields.io/badge/Language-Kotlin-purple?style=flat-square&logo=kotlin" alt="Kotlin">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-blue?style=flat-square&logo=jetpackcompose" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Versi-v1.0.0-0ea5e9?style=flat-square" alt="Versi">
+  <img src="https://img.shields.io/badge/Versi-v1.0.1-0ea5e9?style=flat-square" alt="Versi">
 </p>
 
 **WristRoute** adalah aplikasi Android open-source yang meneruskan petunjuk belok dari **Google Maps** dan **rute OpenStreetMap / GPX** ke smartwatch atau smartband Anda. Repositori ini juga mencakup aplikasi pendamping **Wear OS** mandiri (`:wear`) dan proyek sumber **HarmonyOS Lite Wearable** (`watch-harmonyos/`) untuk jam Huawei Watch GT.

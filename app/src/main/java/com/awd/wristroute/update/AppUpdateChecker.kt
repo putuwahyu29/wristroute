@@ -30,6 +30,8 @@ object AppUpdateChecker {
     const val GITHUB_OWNER = "putuwahyu29"
     const val GITHUB_REPO = "wristroute"
     const val GITHUB_REPO_URL = "https://github.com/$GITHUB_OWNER/$GITHUB_REPO"
+    const val HOMEPAGE_URL = "https://huawrist.biz.id"
+    const val AUTO_CHECK_INTERVAL_MS = 12L * 60 * 60 * 1000
     const val GITHUB_RELEASES_URL = "$GITHUB_REPO_URL/releases"
     const val LATEST_RELEASE_API_URL =
         "https://api.github.com/repos/$GITHUB_OWNER/$GITHUB_REPO/releases/latest"
