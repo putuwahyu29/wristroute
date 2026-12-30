@@ -1,5 +1,10 @@
 # Changelog WristRoute
 
+## 1.0.2 — Setup Progress Indicator & Clearer Onboarding Flow
+- Added a compact `X/3` progress badge and `LinearProgressIndicator` to `PermissionChecklistCard` covering notification listener access, notification permission, and unrestricted battery optimization.
+- Surfaced `SmartwatchSetupGuideCard` right below the watch device selector while initial setup is incomplete so new users immediately see the steps (including disabling Google Maps Live Updates) without scrolling past preview and test controls.
+- Automatically moves `SmartwatchSetupGuideCard` back to the bottom once all prerequisites are ready to keep daily navigation compact.
+
 ## 1.0.1 — Feedback Fixes, Universal Notification Styles & Auto-Update
 - Fixed U-turn geometric and solid arrow matrices (removed emoji triangle `▼` and moved arrowhead to bottom leg).
 - Setup checklist now detects disconnected notification listener master toggle (`listenerConnected`) with direct deep-link for unrestricted battery optimization.

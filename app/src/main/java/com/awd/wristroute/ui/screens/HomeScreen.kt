@@ -102,6 +102,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     val allPermissionsReady = notificationAccessGranted && postNotificationGranted
+    val setupFullyReady = allPermissionsReady && listenerConnected && batteryOptimizationIgnored
     val supportsWatchApp = settings.canUseWatchApp
     val showWatchAppPreview = supportsWatchApp && settings.watchPreviewDevice == WatchPreviewDevice.WATCH_GT_APP
 
@@ -121,7 +122,7 @@ fun HomeScreen(
             )
         }
 
-        if (!allPermissionsReady || !listenerConnected || !batteryOptimizationIgnored) {
+        if (!setupFullyReady) {
             item {
                 PermissionChecklistCard(
                     notificationAccessGranted = notificationAccessGranted,
@@ -143,6 +144,16 @@ fun HomeScreen(
                 strings = strings,
                 onClick = onOpenWatchPicker
             )
+        }
+
+        if (!setupFullyReady) {
+            item {
+                SmartwatchSetupGuideCard(
+                    strings = strings,
+                    brand = settings.watchBrand,
+                    onOpenMapsNotificationSettings = onOpenMapsNotificationSettings
+                )
+            }
         }
 
         item {
@@ -313,12 +324,14 @@ fun HomeScreen(
             }
         }
 
-        item {
-            SmartwatchSetupGuideCard(
-                strings = strings,
-                brand = settings.watchBrand,
-                onOpenMapsNotificationSettings = onOpenMapsNotificationSettings
-            )
+        if (setupFullyReady) {
+            item {
+                SmartwatchSetupGuideCard(
+                    strings = strings,
+                    brand = settings.watchBrand,
+                    onOpenMapsNotificationSettings = onOpenMapsNotificationSettings
+                )
+            }
         }
 
         item {
