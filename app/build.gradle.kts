@@ -109,7 +109,7 @@ dependencies {
     // dependency is the only change needed here. Do not guess a version.
     // implementation("com.huawei.hms:wearengine:<verified-version>")
 
-    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
