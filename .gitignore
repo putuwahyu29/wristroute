@@ -34,3 +34,7 @@ watch-harmonyos/oh_modules/
 watch-harmonyos/node_modules/
 *.hap
 *.app
+
+# Repository hygiene
+keystore.properties
+app/release/

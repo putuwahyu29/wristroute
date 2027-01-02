@@ -1,5 +1,13 @@
 # Changelog WristRoute
 
+## [1.0.3] - 2027-01-02
+
+### Security, Standards & Hygiene
+- Added `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/dependabot.yml`, `.github/pull_request_template.md`, and issue templates.
+- Added least-privilege `permissions: contents: read` to `.github/workflows/build-harmonyos-hap.yml`.
+- Disabled Android cloud backup and device transfer on phone app (`allowBackup=false`, excluded all domains) matching Wear OS app.
+- Bumped phone app version to `1.0.3` (`versionCode` 4).
+
 ## 1.0.2 — Setup Progress Indicator & Clearer Onboarding Flow
 - Added a compact `X/3` progress badge and `LinearProgressIndicator` to `PermissionChecklistCard` covering notification listener access, notification permission, and unrestricted battery optimization.
 - Surfaced `SmartwatchSetupGuideCard` right below the watch device selector while initial setup is incomplete so new users immediately see the steps (including disabling Google Maps Live Updates) without scrolling past preview and test controls.
