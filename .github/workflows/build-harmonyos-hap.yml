@@ -167,7 +167,7 @@ jobs:
 
       - name: Upload HAP artifact
         if: steps.check.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: WristRoute-HarmonyOS-HAP
           path: dist-hap/*.hap
