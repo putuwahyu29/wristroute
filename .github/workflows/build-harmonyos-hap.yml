@@ -9,6 +9,9 @@ on:
         required: false
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   validate-harmonyos-source:
     name: Validate HarmonyOS JS/HML/JSON Source
